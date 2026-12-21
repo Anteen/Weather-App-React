@@ -1,0 +1,64 @@
+.errorScreen {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px;
+    text-align: center;
+    color: #2b3a42;
+    background: #fff;
+}
+
+.icon {
+    font-size: 72px;
+    line-height: 1;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-top: 24px;
+}
+
+.text {
+    font-size: 18px;
+    line-height: 26px;
+    max-width: 380px;
+    margin-top: 12px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 32px;
+    gap: 12px;
+}
+
+.retryButton,
+.backButton {
+    font-size: 17px;
+    height: 44px;
+    padding: 0 28px;
+    cursor: pointer;
+    border: 1px solid #2f5266;
+    border-radius: 47px;
+}
+
+.retryButton {
+    color: #fff;
+    background: #2f5266;
+}
+
+.backButton {
+    color: #2f5266;
+    background: transparent;
+}
+
+.retryButton:hover,
+.backButton:hover {
+    opacity: .85;
+}

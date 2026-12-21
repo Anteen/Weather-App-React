@@ -1,0 +1,48 @@
+.preloader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.icon {
+    width: 160px;
+    overflow: visible;
+}
+
+.sun {
+    transform-origin: 76px 38px;
+    animation: spin 6s linear infinite;
+    fill: #ffc83d;
+    stroke: #ffc83d;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.cloud {
+    animation: drift 2.4s ease-in-out infinite alternate;
+    fill: #b4cad6;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(-4px);
+    }
+
+    to {
+        transform: translateX(5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sun,
+    .cloud {
+        animation: none;
+    }
+}

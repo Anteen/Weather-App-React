@@ -51,6 +51,23 @@
     margin: 25px 20px;
 }
 
+.savedCitiesError {
+    margin-top: 25px;
+    text-align: center;
+    color: #fff;
+}
+
+.savedCitiesError button {
+    margin-left: 8px;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    color: inherit;
+    border: 0;
+    background: none;
+    font-size: inherit;
+}
+
 @media screen and (max-width: 1410px) {
     .sidebarWrapper {
         display: none;

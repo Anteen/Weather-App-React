@@ -19,6 +19,9 @@ const ContainerWithData = ({
     activeSidebarClass,
     savedCitiesWeather,
     onClose,
+    removeSavedCity,
+    savedCitiesFailed,
+    reloadSavedCities,
 }) => {
     const { change, adaptiveChange } = useContext(Context);
 
@@ -66,6 +69,9 @@ const ContainerWithData = ({
                         openModal={openModal}
                         localWeather={localWeather}
                         savedCitiesWeather={savedCitiesWeather}
+                        removeSavedCity={removeSavedCity}
+                        savedCitiesFailed={savedCitiesFailed}
+                        reloadSavedCities={reloadSavedCities}
                         activeSidebarClass={activeSidebarClass}
                         unactivateSidebar={() =>
                             adaptiveChange(activeSidebarClass)

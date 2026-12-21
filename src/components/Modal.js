@@ -16,12 +16,11 @@ const Modal = ({
     activeSidebarClass,
     selectedCity,
     setSelectedCity,
-    setSavedLocationCoords,
-    savedLocationCoords
+    addSavedCity,
 }) => {
     const element = document.createElement('div');
 
-    const { change, adaptiveChange, addSavedCity } = useContext(Context);
+    const { adaptiveChange } = useContext(Context);
 
     const handleOnChange = (searchData) => {
         setSelectedCity(searchData);
@@ -50,7 +49,7 @@ const Modal = ({
 
     const saveCity = () => {
         const { value, label, ...coords } = selectedCity;
-        setSavedLocationCoords([...savedLocationCoords, coords]);
+        addSavedCity(coords);
 
         setQuery({
             lat: selectedCity.lat,

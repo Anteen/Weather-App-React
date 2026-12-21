@@ -4,10 +4,9 @@ import sideBarStyles from './SideBar.module.css'
 import VideoBackground from './VideoBackground'
 import RemovingButton from '../assets/images/x-square.svg'
 
-const SavedLocation = ({location: {name, temp, details, lat, lon, daily}, setQuery, unactivateSidebar}) => {
+const SavedLocation = ({location: {name, temp, details, lat, lon, daily, coords}, setQuery, unactivateSidebar, removeSavedCity}) => {
     
     const [dailyWeather] = daily;
-    const [isVisible, setIsVisible] = useState(true)
     const [savedCardClass, setSavedCardClass] = useState(styles.locationContainer);
     const handleMouseEnter = () => {
         if (savedCardClass === styles.locationContainer) {
@@ -28,26 +27,15 @@ const SavedLocation = ({location: {name, temp, details, lat, lon, daily}, setQue
         unactivateSidebar(sideBarStyles.sidebarWrapper);
     };
     
-    const removeCard = () => {
-        const selectedCityCoords = { lat: lat.toString(), lon: lon.toString() };
-        const items = JSON.parse(localStorage.getItem('savedLocationCoords')); 
-        const updatedItems = items.filter((item) => JSON.stringify(selectedCityCoords) !== JSON.stringify(item))
-        localStorage.setItem('savedLocationCoords', JSON.stringify(updatedItems))
-        if (updatedItems) {
-            setIsVisible(false)
-        }
-    }
-
     return (
         <>
-            {isVisible && (
                 <div
                     onClick={currentLocationClick}
                     className={savedCardClass}
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
                 >
-                    <button className={styles.locationButton} onClick={(e) => { e.stopPropagation(); removeCard(); }}>
+                    <button className={styles.locationButton} onClick={(e) => { e.stopPropagation(); removeSavedCity(coords); }}>
                         <img
                             src={RemovingButton}
                             className={styles.locationButtonImage}
@@ -71,7 +59,6 @@ const SavedLocation = ({location: {name, temp, details, lat, lon, daily}, setQue
                         </div>
                     </div>
                 </div>
-            )}
         </>
     );
 }
