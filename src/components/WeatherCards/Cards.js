@@ -1,6 +1,5 @@
-// import '../../styles/Cards.css';
 import styles from './Cards.module.css'
-import RLine from '../../assets/images/webp/rainbow-line.webp';
+import { formatToLocalTime } from '../../services/api';
 import SunMax from '../../assets/images/webp/sun-max.webp';
 import Humidity from '../../assets/images/webp/humidity.webp';
 import Sunrise from '../../assets/images/webp/sunrise.webp';
@@ -11,19 +10,34 @@ import sunriseVector from '../../assets/images/webp/sunrise-vector.webp';
 import sunriseEllipse from '../../assets/images/webp/ellipse.webp';
 import Compas from '../../assets/images/webp/compas.webp';
 
+const uvLevel = (uv) => {
+    if (uv < 3) return 'Low';
+    if (uv < 6) return 'Moderate';
+    if (uv < 8) return 'High';
+    if (uv < 11) return 'Very high';
+    return 'Extreme';
+};
+
+const feelsLikeText = (temp, feelsLike) => {
+    const diff = Math.round(feelsLike) - Math.round(temp);
+    if (Math.abs(diff) <= 1) return 'Similar to the actual temperature';
+    return diff < 0
+        ? 'Colder than the actual temperature'
+        : 'Warmer than the actual temperature';
+};
+
+const visibilityText = (meters) => {
+    if (meters >= 10000) return 'Visibility is good';
+    if (meters >= 4000) return 'Visibility is moderate';
+    return 'Visibility is poor';
+};
+
 const Cards = ({ weather }) => {
     const [hourly] = weather.hourly;
 
-    const timeConverter = () => {
-        let timeData = weather.sunrise;
-        let onlyTime = timeData - 1641600000;
-        let h = Math.floor(onlyTime / 3600000);
-        let m = (onlyTime / 3600000).toFixed(4).split('');
-        let removedHours = m.splice(0, 3).join('');
-        m = Math.round(Number(`0.${m.join('')}`) * 60);
-        const convertedTime = `${h}:${m}`;
-        return convertedTime;
-    };
+    const [today] = weather.daily;
+    const localTime = (secs) =>
+        formatToLocalTime(secs, weather.timezone, 'h:mm a');
 
     return (
         <div className={styles.cardContainer}>
@@ -32,11 +46,16 @@ const Cards = ({ weather }) => {
                     <img src={SunMax} alt='sunMax'/>
                     <p className={styles.title}>uv-index</p>
                 </div>
-                <p className={styles.degree}>12</p>
-                <p className={styles.subtitle}>Middle</p>
-                <img src={RLine} className={styles.rainbowLine} alt='rainbowLine'/>
+                <p className={styles.degree}>{Math.round(hourly.uv)}</p>
+                <p className={styles.subtitle}>{uvLevel(Math.round(hourly.uv))}</p>
+                <div className={styles.uvScale}>
+                    <span
+                        className={styles.uvMarker}
+                        style={{ left: `${Math.min(hourly.uv / 11, 1) * 100}%` }}
+                    />
+                </div>
                 <p className={styles.description}>
-                    Middle for the rest of the day.
+                    Today's peak: {Math.round(today.uvMax)}
                 </p>
             </div>
             <div className={styles.cardWrapper}>
@@ -44,13 +63,13 @@ const Cards = ({ weather }) => {
                     <img src={Sunrise} alt='sunrise'/>
                     <p className={styles.title}>sunrise</p>
                 </div>
-                <p className={styles.degree}>11:28 AM</p>
+                <p className={styles.degree}>{localTime(weather.sunrise)}</p>
                 <div className={styles.imgWrapper}>
                     <img src={sunriseVector} className={styles.sunriseVector} alt='sunrise'/>
                     <img src={sunriseEllipse} className={styles.sunriseEllipse} alt='sunrise'/>
                 </div>
                 <p className={styles.description}>
-                    Sunrise: {timeConverter()} AM
+                    Sunset: {localTime(weather.sunset)}
                 </p>
             </div>
             <div className={styles.cardWrapper}>
@@ -77,7 +96,7 @@ const Cards = ({ weather }) => {
                     {Math.round(weather.feels_like)}°
                 </p>
                 <h3 className={styles.description}>
-                    Similar to the actual temperature
+                    {feelsLikeText(weather.temp, weather.feels_like)}
                 </h3>
             </div>
             <div className={styles.cardWrapper}>
@@ -99,7 +118,7 @@ const Cards = ({ weather }) => {
                     {weather.visibility / 1000} KM
                 </p>
                 <h3 className={styles.description}>
-                    Visibility is good
+                    {visibilityText(weather.visibility)}
                 </h3>
             </div>
         </div>

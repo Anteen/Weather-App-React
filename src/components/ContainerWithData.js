@@ -19,6 +19,9 @@ const ContainerWithData = ({
     activeSidebarClass,
     savedCitiesWeather,
     onClose,
+    removeSavedCity,
+    savedCitiesFailed,
+    reloadSavedCities,
 }) => {
     const { change, adaptiveChange } = useContext(Context);
 
@@ -54,7 +57,10 @@ const ContainerWithData = ({
                         <div className={styles.infoTableWrapper}>
                             <Header weather={weather} items={weather.daily} />
                             <ForecastDays items={weather.daily} />
-                            <ForecastHours items={weather.hourly} />
+                            <ForecastHours
+                                items={weather.hourly}
+                                summary={weather.hourlySummary}
+                            />
                             <Cards weather={weather} />
                         </div>
                     </main>
@@ -63,6 +69,9 @@ const ContainerWithData = ({
                         openModal={openModal}
                         localWeather={localWeather}
                         savedCitiesWeather={savedCitiesWeather}
+                        removeSavedCity={removeSavedCity}
+                        savedCitiesFailed={savedCitiesFailed}
+                        reloadSavedCities={reloadSavedCities}
                         activeSidebarClass={activeSidebarClass}
                         unactivateSidebar={() =>
                             adaptiveChange(activeSidebarClass)

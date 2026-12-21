@@ -3,7 +3,7 @@ import Search from './Search'
 import MyLocation from './MyLocation'
 import SavedLocations from './SavedLocations'
 
-const SideBar = ({localWeather, activeSidebarClass, openModal, setQuery, unactivateSidebar, savedCitiesWeather}) => {
+const SideBar = ({localWeather, activeSidebarClass, openModal, setQuery, unactivateSidebar, savedCitiesWeather, removeSavedCity, savedCitiesFailed, reloadSavedCities}) => {
 
     return (
         <nav className={activeSidebarClass}>
@@ -16,10 +16,17 @@ const SideBar = ({localWeather, activeSidebarClass, openModal, setQuery, unactiv
                         unactivateSidebar={unactivateSidebar}
                     />
                 )}
+                {savedCitiesFailed && (
+                    <p className={styles.savedCitiesError} role="status">
+                        Could not load some saved cities.
+                        <button onClick={reloadSavedCities}>Try again</button>
+                    </p>
+                )}
                 {savedCitiesWeather && (
                     <SavedLocations
                         setQuery={setQuery}
                         savedCitiesWeather={savedCitiesWeather}
+                        removeSavedCity={removeSavedCity}
                         unactivateSidebar={unactivateSidebar}
                     />
                 )}

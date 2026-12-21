@@ -1,9 +1,13 @@
 .sidebarWrapper {
+    position: sticky;
+    top: 0;
     display: flex;
     align-items: center;
+    align-self: flex-start;
     flex-direction: column;
 
     width: 525px;
+    height: 100vh;
     background: rgba(255, 255, 255, .1);
     backdrop-filter: blur(170px);
     -webkit-backdrop-filter: blur(170px);
@@ -45,6 +49,23 @@
     width: 95%;
     height: auto;
     margin: 25px 20px;
+}
+
+.savedCitiesError {
+    margin-top: 25px;
+    text-align: center;
+    color: #fff;
+}
+
+.savedCitiesError button {
+    margin-left: 8px;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    color: inherit;
+    border: 0;
+    background: none;
+    font-size: inherit;
 }
 
 @media screen and (max-width: 1410px) {
