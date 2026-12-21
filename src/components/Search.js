@@ -1,5 +1,5 @@
 import styles from './SideBar.module.css';
-import search from '../assets/images/vector.svg';
+import search from '../assets/images/Vector.svg';
 
 const Search = ({ openModal }) => {
     return (

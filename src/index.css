@@ -1,4 +1,4 @@
-@import "../src/styles/SimpleResetCSS.css";
+@import "./styles/simpleresetcss.css";
 @import url('https://fonts.cdnfonts.com/css/sf-pro-display');
 * {
   font-family: 'SF Pro Display', sans-serif;
