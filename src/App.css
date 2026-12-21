@@ -1,9 +1,0 @@
-.App {
-    height: 100vh
-}
-
-@media screen and (max-width: 1700px) {
-    .App {
-        height: unset
-    }
-}
