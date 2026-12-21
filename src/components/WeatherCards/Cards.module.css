@@ -48,10 +48,24 @@
     width: 23px;
 }
 
-.rainbowLine {
-    height: 4.85px;
+.uvScale {
+    position: relative;
+    width: 90%;
+    height: 5px;
     margin: 5px 0 3px;
-    padding: 0 6px;
+    border-radius: 5px;
+    background: linear-gradient(to right, #5bd67b, #f5e14b, #f28c3c, #e8384f, #b05cf0);
+}
+
+.uvMarker {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #373c42;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
 }
 
 .title {
@@ -177,11 +191,6 @@
 
     .speedSubtitle {
         font-size: 25px;
-    }
-
-    .rainbowLine {
-        width: 100%;
-        height: unset;
     }
 
     .imgWrapper {

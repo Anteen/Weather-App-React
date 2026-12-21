@@ -1,14 +1,13 @@
 import styles from './ForecastHours.module.css';
 import HourItems from './HourItems';
 
-const ForecastHours = ({ items }) => {
+const ForecastHours = ({ items, summary }) => {
     
     return (
         <div className={styles.forecastHoursWrapper}>
             <div className={styles.descriptionWrapper}>
                 <h2 className={styles.description}>
-                    Cloudy conditions from 1AM-9AM, with showers expected at
-                    9AM.
+                    {summary}
                 </h2>
             </div>
             <div className={styles.hoursWrapper}>
