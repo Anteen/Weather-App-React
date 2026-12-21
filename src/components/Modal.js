@@ -1,8 +1,8 @@
 import React from 'react';
-import { useEffect, useContext } from 'react';
-import { AsyncPaginate } from 'react-select-async-paginate';
+import { useContext, useState } from 'react';
+import { AsyncPaginate, reduceGroupedOptions } from 'react-select-async-paginate';
 import { Context } from '../context';
-import { GEO_API_URL, geoApi } from '../services/api';
+import { searchCities } from '../services/cities';
 import reactDom from 'react-dom';
 import './Modal.css';
 import ExitButton from '../assets/images/exit-button.svg';
@@ -18,33 +18,23 @@ const Modal = ({
     setSelectedCity,
     addSavedCity,
 }) => {
-    const element = document.createElement('div');
-
     const { adaptiveChange } = useContext(Context);
+
+    const [searchFailed, setSearchFailed] = useState(false);
 
     const handleOnChange = (searchData) => {
         setSelectedCity(searchData);
     };
 
-    const loadCitiesList = (inputValue) => {
-        return fetch(
-            `${GEO_API_URL}/cities?minPopulation=400000&namePrefix=${inputValue}`,
-            geoApi,
-        )
-            .then((response) => response.json())
-            .then((response) => {
-                return {
-                    options: response.data.map((city) => {
-                        return {
-                            value: `${city.latitude} ${city.longitude}`,
-                            lat: city.latitude.toFixed(4),
-                            lon: city.longitude.toFixed(4),
-                            label: `${city.name}, ${city.countryCode}`,
-                        };
-                    }),
-                };
-            })
-            .catch((err) => console.error(err));
+    const loadCitiesList = async (inputValue, loadedOptions, { offset }) => {
+        try {
+            const { options, hasMore, nextOffset } = await searchCities(inputValue, offset);
+            return { options, hasMore, additional: { offset: nextOffset } };
+        } catch (err) {
+            console.error(err);
+            setSearchFailed(true);
+            return { options: [], hasMore: false, additional: { offset } };
+        }
     };
 
     const saveCity = () => {
@@ -64,15 +54,6 @@ const Modal = ({
             adaptiveChange(activeSidebarClass);
         }
     };
-    useEffect(() => {
-        if (open) {
-            modalRootElement.appendChild(element);
-
-            return () => {
-                modalRootElement.removeChild(element);
-            };
-        }
-    });
     if (open) {
         return reactDom.createPortal(
             <div className="modal active" onClick={(e) => e.stopPropagation()}>
@@ -85,11 +66,21 @@ const Modal = ({
                 </button>
                 <div className="modal__content">
                     <AsyncPaginate
-                        placeholder="Search for city..."
+                        placeholder="Search for a city or country..."
                         debounceTimeout={600}
                         value={selectedCity}
                         onChange={handleOnChange}
                         loadOptions={loadCitiesList}
+                        additional={{ offset: 0 }}
+                        // typing again after an error clears the cached empty result
+                        cacheUniqs={[searchFailed]}
+                        onInputChange={() => setSearchFailed(false)}
+                        reduceOptions={reduceGroupedOptions}
+                        noOptionsMessage={() =>
+                            searchFailed
+                                ? 'Could not load cities. Try again later.'
+                                : 'Nothing found'
+                        }
                     />
                 </div>
                 <button
@@ -99,7 +90,7 @@ const Modal = ({
                     OK
                 </button>
             </div>,
-            element,
+            modalRootElement,
         );
     }
 
